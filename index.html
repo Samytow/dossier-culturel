@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier d'Expériences Culturelles — Samy Haddou</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F0EB;
+  --bg-deep: #EDE7E0;
+  --text: #1A1A1A;
+  --text-light: #6B6460;
+  --accent: #8B4513;
+  --accent-light: #A0522D;
+  --accent-muted: #C4A882;
+  --gold: #B8860B;
+  --border: #D4C9BE;
+  --card-bg: #FDFBF9;
+  --shadow: rgba(26,26,26,0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--accent-muted); color: var(--text); }
+
+/* ── NAVIGATION ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(245,240,235,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212,201,190,0.4);
+  transition: all 0.4s ease;
+}
+
+nav.scrolled {
+  padding: 0.8rem 3rem;
+  box-shadow: 0 2px 30px var(--shadow);
+}
+
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(139,69,19,0.03) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 50%, rgba(184,134,11,0.03) 0%, transparent 50%);
+  animation: heroGlow 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-2%, 1%) rotate(3deg); }
+}
+
+.hero-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(6rem, 15vw, 14rem);
+  font-weight: 300;
+  color: rgba(139,69,19,0.06);
+  line-height: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  letter-spacing: -0.03em;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  font-weight: 500;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s forwards;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  animation: fadeUp 1s 0.5s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--text-light);
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 1s 0.7s forwards;
+}
+
+.hero-author {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  opacity: 0;
+  animation: fadeUp 1s 0.9s forwards;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 1.2s forwards;
+}
+
+.hero-scroll span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION COMMON ── */
+section {
+  padding: 6rem 2rem;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+
+/* ── INTRODUCTION ── */
+.intro {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 8rem 2rem;
+  position: relative;
+}
+
+.intro::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12rem;
+  color: rgba(139,69,19,0.06);
+  position: absolute;
+  top: 2rem;
+  left: -2rem;
+  line-height: 1;
+}
+
+.intro-text {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--text);
+}
+
+.intro-text p {
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.divider {
+  width: 60px;
+  height: 1px;
+  background: var(--accent-muted);
+  margin: 4rem auto;
+}
+
+/* ── GALLERY GRID ── */
+.gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem 8rem;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(26,26,26,0.08);
+  border-color: var(--accent-muted);
+}
+
+.card-image {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: grayscale(20%) contrast(1.05);
+}
+
+.card:hover .card-image img {
+  transform: scale(1.06);
+  filter: grayscale(0%) contrast(1.1);
+}
+
+.card-number {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  background: rgba(139,69,19,0.75);
+  backdrop-filter: blur(4px);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.card-category {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: white;
+  background: rgba(26,26,26,0.5);
+  backdrop-filter: blur(4px);
+  padding: 0.3rem 0.8rem;
+  border-radius: 1px;
+  font-weight: 500;
+}
+
+.card-body {
+  padding: 1.8rem;
+}
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+
+.card-author-name {
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.card-excerpt {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+.card-link {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: gap 0.3s;
+}
+
+.card:hover .card-link { gap: 0.8rem; }
+
+.card-link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s;
+}
+
+.card:hover .card-link svg { transform: translateX(3px); }
+
+/* ── COMING SOON CARD ── */
+.card.coming-soon {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.card.coming-soon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(26,26,26,0.05);
+}
+
+.card.coming-soon .card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-deep) 0%, #D4C9BE 100%);
+}
+
+.card.coming-soon .card-image .placeholder-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  color: var(--accent-muted);
+  opacity: 0.5;
+}
+
+/* ── MODAL / ŒUVRE DETAIL ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(26,26,26,0.4);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(750px, 90vw);
+  height: 100vh;
+  z-index: 201;
+  background: var(--card-bg);
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-left: 1px solid var(--border);
+}
+
+.modal.active {
+  transform: translateX(0);
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(to bottom, var(--card-bg) 60%, transparent);
+}
+
+.modal-close button {
+  background: none;
+  border: 1px solid var(--border);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--text-light);
+  transition: all 0.3s;
+  border-radius: 50%;
+}
+
+.modal-close button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.modal-content {
+  padding: 0 3rem 4rem;
+}
+
+.modal-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+}
+
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.modal-meta {
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+.modal-body {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--text);
+}
+
+.modal-body p {
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.modal-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--accent-muted);
+  margin: 2rem 0;
+}
+
+/* ── CONCLUSION ── */
+.conclusion {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 8rem 2rem;
+  position: relative;
+}
+
+.conclusion-text {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--text);
+}
+
+.conclusion-text p {
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.footer-info {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+}
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-muted); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.7rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .modal { width: 100vw; }
+  .modal-content { padding: 0 1.5rem 3rem; }
+  .intro, .conclusion { padding: 5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="navbar">
+  <div class="nav-brand">S. Haddou</div>
+  <ul class="nav-links">
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#oeuvres">Œuvres</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-number">V</div>
+  <div class="hero-content">
+    <div class="hero-label">Dossier d'expériences culturelles · UAA6</div>
+    <h1>Cinq œuvres,<br>cinq <em>miroirs</em></h1>
+    <p class="hero-subtitle">Un parcours à travers les récits qui m'ont construit — de la littérature au jeu vidéo, de l'intime à l'universel.</p>
+    <div class="hero-author">Samy Haddou</div>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ INTRODUCTION ═══ -->
+<section id="introduction" class="intro">
+  <div class="reveal">
+    <div class="section-label">Introduction</div>
+    <div class="section-title" style="margin-bottom: 2.5rem;">Qu'est-ce que la culture ?</div>
+    <div class="intro-text">
+      <p>Qu'est-ce que la culture ? Qu'est-ce que l'art ? Ces questions semblent simples en apparence, mais elles nous renvoient inévitablement à quelque chose de plus profond : qui sommes-nous, et comment le monde que nous consommons nous façonne-t-il ?</p>
+      <p>Avant de constituer ce dossier, je percevais la culture comme un simple divertissement, un moyen de passer le temps. Mais au fil de mes expériences et de mes réflexions, j'ai compris que la culture est bien davantage que cela. Elle est un miroir. Chaque œuvre que l'on lit, regarde, écoute ou joue nous renvoie une image de nous-mêmes, de nos valeurs, de nos peurs et de nos aspirations. L'art, lui, est le langage que les créateurs utilisent pour traduire cette réflexion en quelque chose de tangible et de partageable.</p>
+      <p>Ce dossier rassemble cinq expériences culturelles qui m'ont marqué, chacune à sa manière. J'ai choisi de les présenter dans un ordre qui reflète une progression personnelle : de la découverte d'un univers intérieur avec <em>Quand le souffle rejoint le ciel</em>, au dépaysement total offert par <em>Dune</em>, en passant par la puissance narrative du <em>Parrain</em>, l'intensité sensorielle de la musique d'<em>Oppenheimer</em>, et enfin la beauté visuelle et culturelle de <em>Ghost of Tsushima</em>.</p>
+      <p>Chaque œuvre m'a apporté quelque chose de différent, et ensemble, elles dessinent le portrait d'un lecteur, spectateur et joueur en pleine construction.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="oeuvres" class="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label">La collection</div>
+    <div class="section-title">Les cinq expériences</div>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- CARD 1 — Kalanithi -->
+    <div class="card reveal" onclick="openModal('modal-1')">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600&q=80" alt="Livre ouvert">
+        <div class="card-number">1</div>
+        <div class="card-category">Lettre · Roman</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Quand le souffle rejoint le ciel</div>
+        <div class="card-author-name">Paul Kalanithi · 2016</div>
+        <p class="card-excerpt">Une lettre adressée à un homme qui ne la lira jamais, mais dont les mots m'ont appris à questionner le sens de la vocation.</p>
+        <a class="card-link" href="javascript:void(0)">Lire le récit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- CARD 2 — Dune -->
+    <div class="card reveal" onclick="openModal('modal-2')">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&q=80" alt="Désert">
+        <div class="card-number">2</div>
+        <div class="card-category">Récit · Roman</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Dune</div>
+        <div class="card-author-name">Frank Herbert · 1965</div>
+        <p class="card-excerpt">Un roman qui m'a transporté dans un univers si vaste et si complexe que j'ai eu du mal à en revenir.</p>
+        <a class="card-link" href="javascript:void(0)">Lire le récit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- CARD 3 — Le Parrain (COMING SOON) -->
+    <div class="card coming-soon reveal">
+      <div class="card-image">
+        <div class="placeholder-icon">III</div>
+        <div class="card-number">3</div>
+        <div class="card-category">À venir · Film</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Le Parrain</div>
+        <div class="card-author-name">Francis Ford Coppola · 1972</div>
+        <p class="card-excerpt">Conversation WhatsApp à venir — la complexité morale d'un récit plus enrichissante que le manichéisme.</p>
+        <span class="card-link" style="opacity:0.5;">Bientôt disponible</span>
+      </div>
+    </div>
+
+    <!-- CARD 4 — Oppenheimer -->
+    <div class="card reveal" onclick="openModal('modal-4')">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=600&q=80" alt="Musique orchestre">
+        <div class="card-number">4</div>
+        <div class="card-category">Récit · Musique</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Can You Hear The Music</div>
+        <div class="card-author-name">Ludwig Göransson · 2023</div>
+        <p class="card-excerpt">Une œuvre sonore qui a transformé mon rapport au travail et à la concentration.</p>
+        <a class="card-link" href="javascript:void(0)">Lire le récit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- CARD 5 — Ghost of Tsushima -->
+    <div class="card reveal" onclick="openModal('modal-5')">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&q=80" alt="Japon cerisier">
+        <div class="card-number">5</div>
+        <div class="card-category">Script podcast · Jeu vidéo</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Ghost of Tsushima</div>
+        <div class="card-author-name">Sucker Punch Productions · 2020</div>
+        <p class="card-excerpt">Un jeu qui m'a ouvert les portes d'une culture que je ne connaissais qu'en surface.</p>
+        <a class="card-link" href="javascript:void(0)">Lire le récit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- MODAL 1 — Kalanithi -->
+<div class="modal-overlay" id="overlay" onclick="closeModal()"></div>
+
+<div class="modal" id="modal-1">
+  <div class="modal-close"><button onclick="closeModal()">✕</button></div>
+  <div class="modal-content">
+    <div class="modal-label">Récit n°1 · Lettre</div>
+    <div class="modal-title">Quand le souffle rejoint le ciel</div>
+    <div class="modal-meta">Paul Kalanithi · Autobiographie · 2016</div>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <p><strong>Cher Paul Kalanithi,</strong></p>
+      <p>Je me permets de vous écrire aujourd'hui, bien que je sache que ces mots ne pourront jamais vous atteindre. C'est précisément pour cela que j'ai voulu vous adresser cette lettre : parce que votre livre m'a laissé avec trop de pensées pour les garder pour moi.</p>
+      <p>Vous êtes neurochirurgien américain, et votre autobiographie <em>Quand le souffle rejoint le ciel</em>, publiée en 2016 aux États-Unis sous le titre original <em>When Breath Becomes Air</em>, appartient à ce genre rare qui se situe à la croisée du témoignage intime et de la réflexion philosophique. Je l'ai découvert par hasard, en me renseignant sur mes futures études de médecine. Parmi les témoignages de soignants que je cherchais, votre titre a immédiatement retenu mon attention.</p>
+      <p>Vous étiez à l'aube d'une carrière brillante lorsque le destin vous a brutalement placé de l'autre côté : celui du patient. Atteint d'un cancer du poumon en phase terminale à 36 ans, vous avez choisi d'écrire, non pas pour vous plaindre, mais pour chercher. Chercher ce qui donne du sens à une vie, à une vocation, à un souffle qui s'éteint trop tôt. Votre plume est sobre, précise, presque chirurgicale, à l'image de l'homme que vous étiez, et pourtant, derrière chaque ligne, transparaît une humanité profonde et rare.</p>
+      <p>Ce qui m'a d'abord frappé, c'est votre lucidité face à la mort. Vous n'avez jamais sombré dans le désespoir ni dans une fausse sérénité. Vous avez regardé la fin en face, avec la même rigueur que vous appliquiez à vos patients, et cette honnêteté m'a profondément touché.</p>
+      <p>Ensuite, votre livre m'a amené à me poser des questions que je n'avais pas encore osé formuler. Pourquoi vouloir faire médecine ? Pas la réponse que l'on prépare pour un entretien, mais la vraie, celle que l'on se pose seul, tard le soir. Vous avez déposé en moi une conscience discrète mais durable : soigner, c'est aussi accepter de ne pas toujours pouvoir guérir.</p>
+      <p>Enfin, et c'est peut-être ce qui m'a le plus marqué, vous avez transformé vos derniers mois en un cadeau pour tous ceux qui vous liront après vous. Écrire jusqu'au bout, c'est un acte de générosité extraordinaire. Votre livre ne parle pas seulement de la mort, il parle de ce que l'on choisit de faire du temps qui nous est donné.</p>
+      <p>Pour toutes ces raisons, je recommande votre œuvre à quiconque s'interroge sur le sens de la vie, qu'il soit médecin, étudiant ou simplement humain.</p>
+      <p><em>Avec tout mon respect et ma gratitude,</em><br><strong>Samy Haddou</strong><br>Casablanca, le 12 mars 2026</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2 — Dune -->
+<div class="modal" id="modal-2">
+  <div class="modal-close"><button onclick="closeModal()">✕</button></div>
+  <div class="modal-content">
+    <div class="modal-label">Récit n°2 · Récit d'expérience</div>
+    <div class="modal-title">Dune</div>
+    <div class="modal-meta">Frank Herbert · Science-fiction · 1965</div>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <p>Permettez-moi de vous parler d'un roman qui m'a transporté dans un univers si vaste et si complexe que j'ai eu du mal à en revenir. <em>Dune</em> de Frank Herbert est sans conteste l'un de mes plus grands coups de cœur littéraires.</p>
+      <p>Tout d'abord, quelques informations essentielles. <em>Dune</em> est un roman de science-fiction écrit par Frank Herbert, publié pour la première fois en 1965 aux États-Unis. C'est le premier tome d'une saga qui en compte six. Il est considéré comme l'un des romans de science-fiction les plus influents de tous les temps et a notamment inspiré le film <em>Dune</em> de Denis Villeneuve sorti en 2021, que j'avais vu avant de me plonger dans le roman.</p>
+      <p>L'histoire se déroule dans un futur lointain où l'humanité est gouvernée par un Empire et des Grandes Maisons nobles qui se disputent le pouvoir. Paul Atreides, jeune héritier d'une famille noble respectée, voit sa vie basculer lorsque son père, le Duc Leto, accepte de prendre le contrôle d'Arrakis, une planète désertique et hostile surnommée Dune. Arrakis est la seule source de l'Épice, une substance rare aux propriétés extraordinaires qui conditionne toute l'économie et le pouvoir de l'univers. Contrôler Arrakis, c'est contrôler le monde. Mais à peine arrivés sur cette planète impitoyable, les Atreides sont victimes d'une terrible trahison qui va tout réduire à néant. Seul, perdu au milieu des immenses étendues de sable, Paul devra apprendre à survivre aux côtés des Fremen, un peuple mystérieux et redoutable forgé par des siècles de vie dans le désert. Au fil de cette aventure, Paul commence à percevoir en lui des capacités hors du commun qui semblent le destiner à quelque chose de bien plus grand que ce qu'il imaginait. Mais cette destinée est-elle vraiment la sienne ? Parviendra-t-il à venger les siens et à s'imposer sur cette planète qui a déjà brisé tant d'autres avant lui ?</p>
+      <p>Personnellement, ce roman m'a profondément marqué pour plusieurs raisons.</p>
+      <p>Tout d'abord, la construction du monde est d'une richesse absolument époustouflante. Herbert n'a pas simplement inventé une planète, il a bâti une civilisation entière avec sa propre écologie, ses religions, ses langues et ses tensions politiques. En tournant les pages, j'avais la sensation de découvrir un univers aussi vaste et diversifié que le nôtre. Rarement un roman m'avait donné cette impression de réellement voyager ailleurs.</p>
+      <p>Ensuite, le personnage de Paul Atreides est fascinant à suivre. Son évolution est subtile et progressive. Il n'est pas un héros classique tout-puissant dès le départ, mais un jeune homme qui doute, qui apprend et qui se construit au contact d'un monde qui le dépasse. Cette intimité avec le personnage rend chaque épreuve qu'il traverse d'autant plus intense.</p>
+      <p>Enfin, ayant découvert ce roman après le film de Villeneuve, il m'est difficile de les comparer tant les deux expériences sont fondamentalement différentes. Le film offre une vision somptueuse d'Arrakis, mais le roman vous permet de l'habiter de l'intérieur. Lire <em>Dune</em>, c'est vivre dans cet univers. Le voir au cinéma, c'est le contempler. Les deux se complètent admirablement, mais le roman reste l'expérience la plus complète et la plus immersive.</p>
+      <p>En conclusion, je recommande ce roman à quiconque aime les univers riches et les récits ambitieux. <em>Dune</em> demande un peu de patience au départ, mais il vous récompense au centuple.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4 — Oppenheimer -->
+<div class="modal" id="modal-4">
+  <div class="modal-close"><button onclick="closeModal()">✕</button></div>
+  <div class="modal-content">
+    <div class="modal-label">Récit n°4 · Récit d'expérience</div>
+    <div class="modal-title">Can You Hear The Music</div>
+    <div class="modal-meta">Ludwig Göransson · Bande originale · 2023</div>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <p><strong>Can You Hear The Music</strong></p>
+      <p>Il existe des œuvres qui vous saisissent sans prévenir. La bande originale d'<em>Oppenheimer</em> en fait partie. Je ne la cherchais pas, c'est elle qui m'a trouvé, le temps d'une séance de cinéma.</p>
+      <p>C'est en regardant le film <em>Oppenheimer</em> de Christopher Nolan, sorti en 2023, que j'ai découvert la bande originale composée par Ludwig Göransson. Cette œuvre musicale, intitulée <em>Can You Hear The Music</em>, est une composition orchestrale publiée la même année. Elle accompagne le biopic retraçant la vie de J. Robert Oppenheimer, physicien américain à l'origine de la bombe atomique, dans le contexte du projet Manhattan durant la Seconde Guerre mondiale.</p>
+      <p>Je me souviens encore de la première fois que les cordes ont retenti dans la salle obscure. Dès les premières secondes, quelque chose s'est installé dans ma poitrine, une tension diffuse, presque physique, comme si la musique prenait de la place dans l'air. Les percussions sourdes, les nappes électroniques qui s'étiraient lentement, les violons frénétiques qui montaient sans jamais vraiment éclater… j'étais immobile. Je ne regardais plus seulement le film, je le ressentais. La musique évolue en miroir des émotions d'Oppenheimer : l'excitation de la découverte scientifique, le doute moral, puis cette horreur silencieuse qui s'installe après l'explosion. À aucun moment je n'ai décroché.</p>
+      <p>Ce qui m'a d'abord frappé, c'est l'osmose parfaite entre la musique et les images. Göransson ne se contente pas d'illustrer ce que l'on voit, il anticipe ce que l'on ressent. Lors de la scène du Trinity Test, la montée orchestrale est si précisément synchronisée avec les visuels que l'on a l'impression que le son et l'image ont été créés simultanément. C'est rare de ressentir une telle cohérence entre ces deux arts.</p>
+      <p>Ensuite, ce qui rend cette bande originale véritablement exceptionnelle, c'est qu'elle fonctionne tout aussi bien en dehors du film. Je l'écoute régulièrement lorsque je révise, et j'ai remarqué qu'elle décuple ma concentration. Il y a quelque chose dans cette tension musicale constante qui pousse l'esprit à rester en éveil, comme si le cerveau calquait son rythme sur celui des cordes. Ce n'est plus seulement une musique de film, c'est devenu un outil.</p>
+      <p>Enfin, le style de Ludwig Göransson est ici à son sommet. Il mêle instruments acoustiques traditionnels et textures sonores modernes avec une maîtrise impressionnante, créant une atmosphère à la fois ancrée dans les années 40 et résolument contemporaine. Cette bande originale a d'ailleurs remporté l'Oscar de la meilleure musique de film en 2024, une récompense amplement méritée.</p>
+      <p>Je recommande cette œuvre à tous, que vous ayez vu le film ou non. Si vous cherchez une musique qui vous transporte, vous challenge et vous accompagne dans vos moments de concentration, celle-ci est faite pour vous.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 5 — Ghost of Tsushima -->
+<div class="modal" id="modal-5">
+  <div class="modal-close"><button onclick="closeModal()">✕</button></div>
+  <div class="modal-content">
+    <div class="modal-label">Récit n°5 · Script de podcast</div>
+    <div class="modal-title">Ghost of Tsushima</div>
+    <div class="modal-meta">Sucker Punch Productions · Jeu vidéo · 2020</div>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <p>Salut à tous et bienvenue dans un nouvel épisode. Aujourd'hui je vais vous parler d'un jeu qui m'a vraiment marqué : <em>Ghost of Tsushima</em>. Je suis tombé dessus par hasard en scrollant sur internet, et honnêtement je m'attendais pas à ce que ça me touche autant.</p>
+      <p>Donc pour ceux qui connaissent pas, <em>Ghost of Tsushima</em> est un jeu vidéo d'action-aventure développé par Sucker Punch Productions et publié par Sony Interactive Entertainment. Il est sorti en juillet 2020 sur PlayStation 4, puis en version améliorée sur PlayStation 5 en 2021. Le jeu appartient au genre action-aventure en monde ouvert et se déroule dans le Japon féodal du XIIIe siècle.</p>
+      <p>L'histoire, c'est celle de Jin Sakai, un samouraï de l'île de Tsushima. En 1274, l'île est envahie par les forces mongoles menées par le redoutable Khotun Khan. Lors de la bataille d'ouverture, Jin assiste impuissant à la défaite quasi totale des samouraïs japonais. Son oncle, le seigneur Shimura, est capturé. Jin, lui, survit de justesse. Seul face à une armée entière, il va devoir faire un choix qui va déchirer son identité de samouraï : respecter le code de l'honneur qui le définit, ou l'abandonner pour adopter les méthodes d'un fantôme, un guerrier de l'ombre qui frappe sans être vu. Parviendra-t-il à libérer Tsushima ? Et à quel prix pour son âme ?</p>
+      <p>Ce qui m'a absolument soufflé dans ce jeu, c'est sa direction artistique. Je veux dire, chaque endroit que vous traversez dans ce jeu est une peinture. Les champs de fleurs de cerisier qui ondulent dans le vent, les forêts de bambous baignées de lumière dorée, les falaises surplombant une mer déchaînée… l'ensemble du jeu est visuellement cohérent et somptueux du début à la fin. Sucker Punch a créé quelque chose qui ressemble moins à un jeu vidéo qu'à un film de Kurosawa interactif. C'est rare d'avoir une telle cohérence artistique sur l'intégralité d'une expérience de jeu.</p>
+      <p>Ensuite, ce que j'ai pas anticipé, c'est à quel point ce jeu m'allait apprendre des choses sur la culture japonaise. Le bushido, le code d'honneur du samouraï, la relation entre maître et élève, le rapport à la mort, la place de la nature dans la spiritualité japonaise… tout ça est tissé dans le récit de manière organique, sans jamais être lourd ou didactique. J'ai terminé le jeu avec une vraie curiosité pour le Japon féodal que je n'avais pas avant.</p>
+      <p>Enfin, et c'est peut-être ce qui résume le mieux mon expérience, <em>Ghost of Tsushima</em> m'a ému. Pas seulement grâce à son histoire ou ses visuels, mais parce que tout dans ce jeu semble fait avec une intention artistique réelle. C'est une œuvre qui mérite d'être reconnue au-delà du simple jeu vidéo.</p>
+      <p>Je le recommande à tout le monde, gamer ou pas. Si vous êtes sensibles à la beauté visuelle et aux récits qui questionnent l'honneur et l'identité, ce jeu est fait pour vous. C'est tout pour cet épisode, à bientôt.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ CONCLUSION ═══ -->
+<section id="conclusion" class="conclusion">
+  <div class="reveal">
+    <div class="section-label">Conclusion</div>
+    <div class="section-title" style="margin-bottom: 2.5rem;">Le miroir recomposé</div>
+    <div class="conclusion-text">
+      <p>Au terme de ce dossier, je réalise à quel point ma perception de la culture a radicalement changé. Là où je voyais autrefois des œuvres isolées, je vois désormais un ensemble de miroirs qui, placés les uns à côté des autres, finissent par former une image cohérente de ce que je suis et de ce que je cherche.</p>
+      <p><em>Quand le souffle rejoint le ciel</em> m'a appris à regarder la mort en face et à questionner le sens de ma vocation. <em>Le Parrain</em> m'a montré que la complexité morale d'un récit peut être plus enrichissante que le manichéisme rassurant du bien contre le mal. <em>Dune</em> m'a révélé qu'un univers fictif peut être aussi vaste et cohérent que le monde réel. La musique d'<em>Oppenheimer</em> m'a prouvé qu'une œuvre sonore peut transformer notre rapport au travail et à la concentration. Et <em>Ghost of Tsushima</em> m'a ouvert les portes d'une culture que je ne connaissais qu'en surface.</p>
+      <p>Ce que ce dossier m'a surtout appris, c'est à ne plus consommer les œuvres passivement. Je réfléchis désormais davantage au sens de ce que je lis, regarde ou écoute. Je me demande ce qu'une œuvre dit de son époque, de son auteur, et de moi-même en tant que spectateur. La culture n'est plus un miroir que je regarde distraitement — c'est un outil que j'apprends à utiliser pour mieux me comprendre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-name">Samy Haddou</div>
+  <div class="footer-info">École Belge du Maroc · Français · UAA6 · 2026</div>
+</footer>
+
+<script>
+// ── NAV SCROLL ──
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── REVEAL ON SCROLL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+reveals.forEach(el => observer.observe(el));
+
+// ── MODAL ──
+let activeModal = null;
+const overlay = document.getElementById('overlay');
+
+function openModal(id) {
+  activeModal = document.getElementById(id);
+  if (!activeModal) return;
+  overlay.classList.add('active');
+  activeModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  if (activeModal) {
+    activeModal.classList.remove('active');
+    activeModal.scrollTop = 0;
+  }
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+  activeModal = null;
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+
+</body>
+</html>
